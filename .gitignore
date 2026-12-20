@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+
+# never commit real statements or exports
+*.pdf
+*.csv

@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Inoffizieller Rechner für Fremdwährungsgebühren (card complete)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2215%22 fill=%22%231f5f8b%22/%3E%3Cpath d=%22M44 20A15 15 0 1 0 44 44%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%226%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M13 27H35M13 37H35%22 stroke=%22%23fff%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M52 38L46.3 50.4L38.5 40Z%22 fill=%22%23fff%22 stroke=%22%23fff%22 stroke-width=%222.5%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB+ElEQVR4nMRXsU7DMBC9i7L3C1AZWZEAVWxMrExlgwokWBkAwRcgFQZWBlBhQp34AzZUqUisjK34AbIXDl+aqyLLju2SJk+qYseu3/P5bOfFoKHZ6R4QRG0kaqlqA8pBQggDBOqPe+cP+QacEe9drSLGdwSwDguEIhwSTY7HT5cfWX1KDhi/QnkzdiEBmmyxiChVoWZeITmjkXEC8poD4T3UAaTDiADbUBOYO0aCFtQE5o5hzrVvrSzByc5m+mQMPr9mz9uXN99hGtjcvyYIABM+X+w6+7EIHyERBIBn7EMufSU6RYjBEzwg/wT5UHOZyWRZQuC9BKPe6azsCi+LYFGSF8ECTDPJh1MfWMh8CHUYl0DCaYPexnWOSGkCZH2FqGj2rvdzC5AB89nsu7X+LUAXI/DZVqUIsG0n2yFUaRKa3puSMN+PyzaBwUko7ab/SHRMIm27xJmEMmA+9KYLx7V1bcnrdRfohJwffDLqeWLLgaKdE3Qb6veBL5Y7N9Y278uIITMJEeE6N4K/BwQiQi4enVBypmj2IuAbFvBFLAIdEUhiQhwoF7QNJcPnyGa3FCH89qEmsFXLnFF3qNzJGlQItmijx7ON7Bz4OQK2S9UhYX/IhVRAahSVV2NVsGgQvYsv5Crq7VN7ju3MsJRoz1Wyq3zT7fkfAAAA//+UpbABAAAABklEQVQDACarEmI9XlmqAAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="theme-color" content="#1f5f8b">
+<style>
+:root {
+  --bg: #f6f5f1; --surface: #ffffff; --ink: #1c1c1a; --muted: #6b6a64; --line: #e2e0d8;
+  --accent: #1f5f8b; --accent-soft: #e6eff6; --warn: #8a5a00; --warn-soft: #fbf1dc; --quote: #efede6;
+  --excluded: #a5a39b;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161615; --surface: #1f1f1d; --ink: #ecebe6; --muted: #9c9a92; --line: #34332f;
+    --accent: #7db4dc; --accent-soft: #1c2a35; --warn: #e0b45c; --warn-soft: #2d2617; --quote: #262522; --excluded: #66655f; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 72px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: -0.01em; margin: 0 0 18px; }
+.brand .mark { width: 32px; height: 32px; flex: none; }
+h1 { font-size: 26px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -0.01em; }
+h3 { font-size: 15px; margin: 18px 0 6px; }
+p { margin: 0 0 10px; }
+a { color: var(--accent); }
+ul, ol { margin: 0 0 10px; padding-left: 20px; }
+li { margin-bottom: 4px; }
+.sub { color: var(--muted); margin-bottom: 24px; }
+.muted { color: var(--muted); }
+.small { font-size: 13.5px; }
+.num { font-variant-numeric: tabular-nums; }
+.nowrap { white-space: nowrap; }
+
+/* drop zone */
+#drop { border: 2px dashed var(--line); border-radius: 14px; background: var(--surface); padding: 40px 20px; text-align: center; cursor: pointer; transition: border-color .15s, background .15s; }
+#drop:hover, #drop.over { border-color: var(--accent); }
+#drop.over { background: var(--accent-soft); }
+#drop strong { display: block; font-size: 17px; margin-bottom: 4px; }
+#drop span { color: var(--muted); }
+.below-drop { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+
+/* result */
+#results { margin-top: 28px; }
+.result-label { color: var(--muted); font-size: 14px; }
+.big { font-size: 44px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin: 2px 0 6px; }
+.facts { list-style: none; padding: 0; margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+.facts li { margin: 2px 0; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+button { font: inherit; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.warn { background: var(--warn-soft); border-left: 3px solid var(--warn); border-radius: 6px; padding: 9px 12px; margin: 0 0 10px; font-size: 14px; }
+.warn ul { margin: 6px 0 0; }
+.warn code { font-size: 12px; word-break: break-all; }
+
+/* collapsibles */
+details { border-top: 1px solid var(--line); }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; padding: 12px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--muted); font-weight: 400; font-size: 20px; line-height: 1; }
+details[open] > summary::after { content: "–"; }
+details > .body { padding: 0 0 16px; }
+.faq { margin-top: 44px; }
+.faq-title { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 4px; }
+
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { font-weight: 600; color: var(--muted); font-size: 12.5px; }
+td.r, th.r { text-align: right; }
+tr.excluded td { color: var(--excluded); }
+tfoot td { font-weight: 700; border-bottom: none; }
+td.merchant { white-space: normal; min-width: 160px; }
+td.merchant small { display: block; color: var(--muted); }
+.scroll { overflow-x: auto; margin-bottom: 8px; }
+.card-title { font-weight: 600; margin: 4px 0 2px; }
+
+blockquote { margin: 6px 0 12px; padding: 8px 12px; background: var(--quote); border-left: 3px solid var(--accent); border-radius: 4px; }
+blockquote p { margin: 0 0 3px; }
+blockquote cite { display: block; font-style: normal; font-size: 12.5px; color: var(--muted); }
+.formula { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 12px; }
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline li { display: grid; grid-template-columns: 110px 1fr; gap: 10px; padding: 5px 0; margin: 0; }
+.timeline li.past { color: var(--muted); }
+.timeline .when { font-variant-numeric: tabular-nums; font-weight: 600; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 0 7px; border-radius: 99px; margin-left: 4px; background: var(--warn-soft); color: var(--warn); }
+.sources li { word-break: break-word; }
+.foot { margin-top: 32px; font-size: 12.5px; color: var(--muted); text-align: center; line-height: 1.9; }
+.heart { color: #e0245e; }
+.body.small h3 { font-size: 14px; margin: 14px 0 4px; }
+.body.small h3:first-child { margin-top: 0; }
+.placeholder { background: #ffe066; color: #1c1c1a; padding: 0 3px; border-radius: 3px; }
+[hidden] { display: none !important; }
+@media (max-width: 600px) {
+  main { padding-top: 28px; }
+  h1 { font-size: 22px; }
+  .big { font-size: 38px; }
+  .timeline li { grid-template-columns: 1fr; gap: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="var(--accent)"/><path d="M44 20A15 15 0 1 0 44 44" fill="none" stroke="var(--surface)" stroke-width="6" stroke-linecap="round"/><path d="M13 27H35M13 37H35" stroke="var(--surface)" stroke-width="5" stroke-linecap="round"/><path d="M52 38L46.3 50.4L38.5 40Z" fill="var(--surface)" stroke="var(--surface)" stroke-width="2.5" stroke-linejoin="round"/></svg><span>Geld zurück</span></div>
+  <h1>Fremdwährungsgebühren bei card complete: Wie viel bekomme ich zurück?</h1>
+  <p class="sub">Ziehen Sie Ihre Umsatznachrichten (ab 1. August 2018) ins Feld. Der Rechner zählt zusammen, wie viel Bearbeitungsentgelt card complete nach dem OGH-Urteil refundieren sollte. Die Dateien werden ausschließlich im Browser verarbeitet und nicht hochgeladen oder gespeichert (<a href="https://github.com/moritzgloeckl/cardcomplete-rechner">Quellcode</a>). Wer sichergehen will: Seite laden, dann Flugmodus einschalten. Der Rechner funktioniert danach ohne Internet.</p>
+
+  <div id="drop" tabindex="0" role="button" aria-label="Umsatznachrichten auswählen">
+    <strong>Umsatznachrichten hier hineinziehen</strong>
+    <span>PDFs oder einen ganzen Ordner, oder hier klicken</span>
+    <input id="file" type="file" accept="application/pdf,.pdf" multiple hidden>
+  </div>
+  <div class="below-drop">
+    <span id="status" aria-live="polite"><a href="#wo">Wo finde ich meine Umsatznachrichten?</a></span>
+    <span>Läuft nach dem Laden offline, Ihre Dateien werden nicht hochgeladen oder gespeichert.</span>
+  </div>
+
+  <section id="results" hidden>
+    <div class="result-label">Laut Einigung refundiert card complete</div>
+    <div class="big num" id="s-fee"></div>
+    <ul class="facts" id="facts"></ul>
+    <div id="warnings"></div>
+    <div class="actions">
+      <button id="csv" class="primary">Aufstellung herunterladen (CSV)</button>
+      <button id="clear">Neu starten</button>
+    </div>
+    <p class="muted small">Ohne Gewähr. Verbindlich ist nur die Aufstellung, die Sie von card complete bekommen. <a href="#recht">Rechtliches</a></p>
+    <details id="breakdown"><summary>Aufstellung nach Jahren und alle Zahlungen</summary><div class="body" id="cards"></div></details>
+  </section>
+
+  <section class="faq">
+    <p class="faq-title">Fragen und Antworten</p>
+
+    <details id="wo"><summary>Wo finde ich meine Umsatznachrichten?</summary><div class="body">
+      <p>Sie brauchen alle Umsatznachrichten ab August 2018 (Visa, Mastercard) bzw. ab März 2015 (Diners Club).</p>
+      <ul>
+        <li>Wenn Sie die Umsatznachricht per Mail bekommen, hängt sie meistens als PDF dran. Suchen Sie im Postfach nach „Umsatznachricht“ und speichern Sie die Anhänge in einen Ordner.</li>
+        <li>In der App bzw. im Kundenportal <a href="https://customerportal.cardcomplete.com/" target="_blank" rel="noopener">complete Control</a> unter „Archiv“. Dort gibt es aber nur die letzten 12 Monate.<sup><a href="#q5">[5]</a></sup></li>
+        <li>Ältere Umsatznachrichten können Sie beim Kundenservice von card complete anfordern.</li>
+      </ul>
+      <p class="muted small">Achtung: Papierabrechnungen und Scans kann der Rechner nicht lesen. Da bleibt nur, die Spalte „Bearbeitungsentgelt“ selbst zusammenzuzählen.</p>
+    </div></details>
+
+    <details id="weiter"><summary>Wie geht es weiter?</summary><div class="body">
+      <p>Den genauen Auszahlungsbetrag teilt card complete im März 2027 mit, ausgezahlt wird im April 2027.<sup><a href="#q10">[10]</a></sup> Mit der Rückzahlung kommt „eine detaillierte Aufschlüsselung, aus der hervorgeht, welche Beträge refundiert wurden“.<sup><a href="#q1">[1]</a></sup></p>
+    </div></details>
+
+    <details id="rechnung"><summary>Wie wird gerechnet?</summary><div class="body">
+      <div class="formula">Zusammengezählt wird das Bearbeitungsentgelt aller Zahlungen in fremder Währung, die ab 1. August 2018 (Visa, Mastercard) bzw. ab 1. März 2015 (Diners Club) gebucht wurden.</div>
+      <p>So steht es bei card complete und bei der AK:</p>
+      <blockquote><p>„card complete wird die jeweils verrechneten Bearbeitungsentgelte für Transaktionen in voller Höhe rückerstatten.“</p><cite>card complete <a href="#q2">[2]</a></cite></blockquote>
+      <blockquote><p>„Werfen Sie einen Blick in Ihre Kreditkartenabrechnungen. Dort finden Sie das verrechnete Bearbeitungsentgelt in einer eigenen Spalte. Addieren Sie diese Beträge.“</p><cite>AK <a href="#q1">[1]</a></cite></blockquote>
+      <blockquote><p>„Betroffen sind alle Fremdwährungen, also alle Nicht-Euro-Währungen“</p><cite>AK <a href="#q1">[1]</a></cite></blockquote>
+      <blockquote><p>„Visa- und Mastercard-Kreditkarten von card complete: Bearbeitungsentgelte ab 1. August 2018 · Diners Club-Kreditkarten (später von card complete übernommen): Bearbeitungsentgelte ab 1. März 2015“</p><cite>AK <a href="#q1">[1]</a></cite></blockquote>
+      <h3>Ein paar Details</h3>
+      <ul>
+        <li>Ob in Ihrem Vertrag 1,65 % oder 1,5 % stehen, ist egal. Refundiert wird, was tatsächlich verrechnet wurde. Laut card complete gilt die Einigung auch für Klauseln „mit anderen Prozentsätzen“.<sup><a href="#q2">[2]</a></sup></li>
+        <li>Bei Behebungen am Bankomat in Fremdwährung zählt das Bearbeitungsentgelt, die Behebungsgebühr selbst aber nicht.<sup><a href="#q1">[1]</a></sup></li>
+        <li>card complete hat das Entgelt teilweise auch bei Zahlungen in Euro verrechnet, wenn der Händler außerhalb der EU sitzt. Die Einigung umfasst aber nur Fremdwährungen. Diese Beträge zeigt der Rechner deshalb extra an und zählt sie nicht dazu.</li>
+        <li>Es zählt das Buchungsdatum, also der Tag, an dem das Entgelt verrechnet wurde. Im Formular heißt es „seit 1.8.2018 gezahlten Bearbeitungsentgelte“.<sup><a href="#q4">[4]</a></sup> Ein Enddatum ist nirgends angegeben.</li>
+        <li>Der Wechselkursabschlag ist von der Einigung nicht umfasst, und von Zinsen ist nirgends die Rede. Firmenkarten sowie Debit- und Bankomatkarten sind nicht betroffen.<sup><a href="#q1">[1]</a></sup></li>
+      </ul>
+    </div></details>
+
+    <details id="zeitplan"><summary>Wie ist der Stand?</summary><div class="body">
+      <ul class="timeline" id="timeline">
+        <li data-date="2025-06-25"><span class="when">25.06.2025</span><span>Der OGH entscheidet (5 Ob 191/24k).<sup><a href="#q6">[6]</a></sup></span></li>
+        <li data-date="2026-01-12"><span class="when">12.01.2026</span><span>AK und card complete einigen sich, ab jetzt kann man Anträge stellen.<sup><a href="#q3">[3]</a></sup></span></li>
+        <li data-date="2026-06-30"><span class="when">30.06.2026</span><span>card complete schreibt den Antragstellern, wie es um ihren Antrag steht.<sup><a href="#q1">[1]</a></sup></span></li>
+        <li data-date="2026-08-01"><span class="when">01.08.2026</span><span>Ursprüngliche Antragsfrist laut AK.<sup><a href="#q1">[1]</a></sup></span></li>
+        <li data-date="2026-12-31"><span class="when">Dez. 2026</span><span>card complete teilt Antragstellern per Mail mit, ob ein Anspruch besteht.<sup><a href="#q10">[10]</a></sup></span></li>
+        <li data-date="2027-03-30"><span class="when">März 2027</span><span>card complete nennt den genauen Betrag.<sup><a href="#q10">[10]</a></sup></span></li>
+        <li data-date="2027-03-31" data-deadline><span class="when">31.03.2027</span><span>Antragsfrist laut card complete.<sup><a href="#q10">[10]</a></sup> Bis dahin will card complete auch alle Antragsteller informieren, ob ein Anspruch besteht.<sup><a href="#q2">[2]</a></sup></span></li>
+        <li data-date="2027-04-30"><span class="when">April 2027</span><span>Auszahlung der Rückerstattung.<sup><a href="#q10">[10]</a></sup></span></li>
+      </ul>
+      <p class="muted small" style="margin-top:8px">Stand: 20.12.2026</p>
+    </div></details>
+
+    <details id="quellen"><summary>Quellen</summary><div class="body">
+      <ol class="sources small">
+        <li id="q1">AK: <a href="https://www.arbeiterkammer.at/cardcomplete" target="_blank" rel="noopener">„card complete: So erhalten Sie Ihr Geld zurück“</a>, Stand 03.07.2026</li>
+        <li id="q2">card complete: <a href="https://www.cardcomplete.com/rueckzahlungsersuchen/" target="_blank" rel="noopener">„Rückzahlungsersuchen Bearbeitungsentgelt für Fremdwährungstransaktionen bei Zahlungskarten für Verbraucher“</a></li>
+        <li id="q3">AK: <a href="https://www.arbeiterkammer.at/service/presse/AK_Erfolg_gegen_card_complete.html" target="_blank" rel="noopener">Presseaussendung vom 12.01.2026</a></li>
+        <li id="q4">card complete: Formular „Rückzahlungsersuchen Bearbeitungsentgelt“, <a href="https://www.cardcomplete.com/storage/app/media/Verbandsklage/Rueckzahlungsersuchen_Bearbeitungsentgelt_Visa_MC.pdf" target="_blank" rel="noopener">Visa/Mastercard</a> (Fassung 03/2026) und <a href="https://www.cardcomplete.com/storage/app/media/Verbandsklage/Rueckzahlungsersuchen_Bearbeitungsentgelt_DC.pdf" target="_blank" rel="noopener">Diners Club</a></li>
+        <li id="q5">card complete: <a href="https://www.cardcomplete.com/faq/" target="_blank" rel="noopener">FAQ</a>, „Wo kann ich meine Umsatznachrichten online abrufen?“</li>
+        <li id="q6">OGH 25.06.2025, 5 Ob 191/24k, <a href="https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&amp;Dokumentnummer=JJT_20250625_OGH0002_0050OB00191_24K0000_000" target="_blank" rel="noopener">RIS</a></li>
+        <li id="q7">GitHub Docs: <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">„What is GitHub Pages?“</a>, Abschnitt „Data collection“</li>
+        <li id="q8">GitHub: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">„GitHub General Privacy Statement“</a>, Abschnitte „Data Privacy Framework (DPF)“, „Security and Retention“ und „Contact Us“</li>
+        <li id="q9">Data Privacy Framework List: <a href="https://www.dataprivacyframework.gov/participant/6174" target="_blank" rel="noopener">Eintrag „GitHub“</a></li>
+        <li id="q10">card complete: E-Mail an Antragsteller zum Rückzahlungsersuchen, Dezember 2026 (nicht öffentlich)</li>
+      </ol>
+      <p class="muted small">Abgerufen am 19. und 20.12.2026.</p>
+    </div></details>
+
+    <details id="recht"><summary>Offenlegung, Haftung und Datenschutz</summary><div class="body small">
+      <h3 id="offenlegung">Offenlegung gemäß § 25 MedienG</h3>
+      <p>Medieninhaber: Moritz Glöckl, Wien<br>Grundlegende Richtung: Information über die Rückerstattung von Bearbeitungsentgelten durch card complete und Berechnung des eigenen Anspruchs.</p>
+      <h3>Haftungsausschluss</h3>
+      <p>Der Rechner ist ein privates Projekt und steht in keiner Verbindung zu card complete oder zur Arbeiterkammer. Er ersetzt keine Rechtsberatung. Wenn Sie sich bei Ihrem Anspruch nicht sicher sind, fragen Sie bei der AK, bei der Ombudsstelle von card complete oder bei einer Anwältin oder einem Anwalt nach.</p>
+      <p>Alle Angaben ohne Gewähr. Der Rechner liest die PDFs automatisch aus und kann dabei Fehler machen, etwa wenn Umsatznachrichten fehlen oder anders aufgebaut sind. Verbindlich ist nur, was card complete abrechnet. Die Angaben zur Einigung entsprechen dem Stand vom 20.12.2026 und können sich seither geändert haben.</p>
+      <p>Der Rechner ist kostenlos, die Nutzung erfolgt auf eigene Verantwortung. Für leichte Fahrlässigkeit wird nicht gehaftet.</p>
+      <p>„card complete“, „Visa“, „Mastercard“ und „Diners Club“ sind Marken der jeweiligen Inhaber. Die Zitate stammen wörtlich aus den verlinkten Quellen.</p>
+      <h3>Datenschutz</h3>
+      <p>Ihre Umsatznachrichten werden nur hier im Browser gelesen und verlassen Ihren Computer nicht. Nach dem Laden baut die Seite selbst keine Verbindung mehr auf, das ist technisch gesperrt. Sie setzt keine Cookies, nutzt keinen Browserspeicher und zählt keine Besucher. Sobald Sie das Fenster schließen oder neu laden, ist alles weg. Die CSV-Datei gibt es nur, wenn Sie sie selbst speichern.</p>
+      <p>Verantwortlicher im Sinne der DSGVO: Moritz Glöckl, Wien</p>
+      <h3>Hosting auf GitHub Pages</h3>
+      <p>Die Seite liegt auf GitHub Pages, einem Dienst von GitHub (GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande, und GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA). Wenn Sie die Seite aufrufen, speichert GitHub laut eigenen Angaben Ihre IP-Adresse aus Sicherheitsgründen, auch wenn Sie kein GitHub-Konto haben.<sup><a href="#q7">[7]</a></sup> Ihre Umsatznachrichten bekommt GitHub dabei nicht zu sehen. Die werden erst nach dem Laden der Seite und nur in Ihrem Browser gelesen.</p>
+      <p>Rechtsgrundlage ist das berechtigte Interesse, die Seite sicher und zuverlässig bereitzustellen (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übermittelt werden. GitHub ist unter dem EU-U.S. Data Privacy Framework zertifiziert,<sup><a href="#q9">[9]</a></sup> für das die EU-Kommission ein angemessenes Datenschutzniveau festgestellt hat, und verwendet daneben Standardvertragsklauseln. Eine konkrete Speicherdauer nennt GitHub nicht. Laut seiner Datenschutzerklärung richtet sie sich nach dem Zweck, hier der Sicherheit, und nach gesetzlichen Pflichten. Mehr dazu steht in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.<sup><a href="#q8">[8]</a></sup></p>
+      <h3>Ihre Rechte</h3>
+      <p>Der Betreiber selbst verarbeitet keine personenbezogenen Daten von Ihnen und hat keinen Zugriff auf die Zugriffsprotokolle von GitHub. Für Auskunft, Berichtigung, Löschung oder Einschränkung der Verarbeitung dieser Daten wenden Sie sich bitte direkt an GitHub (dpo@github.com).</p>
+      <p><b>Widerspruchsrecht:</b> Sie können der Verarbeitung Ihrer Daten, die auf dem berechtigten Interesse beruht, aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO). Auch dafür ist GitHub der richtige Ansprechpartner.</p>
+      <p>Wenn Sie glauben, dass Ihre Daten nicht richtig verarbeitet werden, können Sie sich bei der <a href="https://www.dsb.gv.at/" target="_blank" rel="noopener">österreichischen Datenschutzbehörde</a> beschweren.</p>
+      <p>Links zu anderen Seiten (card complete, AK, RIS, GitHub) öffnen diese Seiten. Dort gelten deren Datenschutzbestimmungen.</p>
+      <h3>Verwendete Software</h3>
+      <p>Zum Lesen der PDFs wird <a href="https://github.com/mozilla/pdf.js" target="_blank" rel="noopener">PDF.js</a> 3.11.174 unverändert verwendet (© 2023 Mozilla Foundation, <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a>). Der Lizenzhinweis steht im Quelltext dieser Seite, der vollständige Lizenztext liegt dem Quellcode bei.</p>
+    </div></details>
+  </section>
+
+  <footer class="foot">Privates, nicht kommerzielles Projekt · alle Angaben ohne Gewähr · keine Rechtsberatung · kein Angebot von card complete oder der AK · <a href="#offenlegung" class="nowrap">Offenlegung und Rechtliches</a><br><span class="made">Made with <span class="heart" role="img" aria-label="Liebe">♥</span> in Vienna</span></footer>
+</main>
+
+<script>/*PDFJS*/</script>
+<script>/*WORKER*/</script>
+<script>/*CORE*/</script>
+<script>
+(function () {
+  'use strict';
+  const { pdfToPages, parseStatement, computeClaim } = window.CCClaim;
+  const pdfjs = window.pdfjsLib;
+  // The worker script is inlined above and runs on the main thread, so no worker file is fetched.
+  pdfjs.GlobalWorkerOptions.workerSrc = 'inline';
+
+  const $ = id => document.getElementById(id);
+  const eurFmt = new Intl.NumberFormat('de-AT', { style: 'currency', currency: 'EUR' });
+  const eur = c => eurFmt.format(c / 100);
+  const dmy = iso => iso.slice(8, 10) + '.' + iso.slice(5, 7) + '.' + iso.slice(0, 4);
+  const my = iso => iso.slice(5, 7) + '/' + iso.slice(0, 4);
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const csvNum = c => (c / 100).toFixed(2).replace('.', ',');
+  const plural = (n, one, many) => n === 1 ? one : many;
+  const statusDefault = $('status').innerHTML;
+
+  // ---------- in-page links open the collapsed section they point into ----------
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const target = document.getElementById(a.getAttribute('href').slice(1));
+    if (!target) return;
+    e.preventDefault();
+    for (let el = target; el; el = el.parentElement) if (el.tagName === 'DETAILS') el.open = true;
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // ---------- dates relative to today ----------
+  const today = new Date().toISOString().slice(0, 10);
+  for (const li of document.querySelectorAll('#timeline li')) {
+    li.classList.toggle('past', li.dataset.date < today);
+    if (li.hasAttribute('data-deadline') && li.dataset.date < today) li.querySelector('.when').insertAdjacentHTML('beforeend', '<span class="tag">vorbei</span>');
+  }
+
+  const state = { statements: [], skipped: [], claim: null };
+
+  // ---------- adding files ----------
+  const drop = $('drop'), input = $('file');
+  drop.addEventListener('click', () => input.click());
+  drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
+  input.addEventListener('change', () => { addFiles([...input.files]); input.value = ''; });
+  ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('over')));
+  drop.addEventListener('drop', e => {
+    e.preventDefault();
+    // entries must be taken synchronously, before any await
+    const entries = [...e.dataTransfer.items].map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean);
+    if (entries.length) filesFromEntries(entries).then(addFiles);
+    else addFiles([...e.dataTransfer.files]);
+  });
+  // stop the browser from opening a PDF dropped next to the zone
+  window.addEventListener('dragover', e => e.preventDefault());
+  window.addEventListener('drop', e => e.preventDefault());
+
+  async function filesFromEntries(entries) {
+    const out = [];
+    async function walk(entry) {
+      if (entry.isFile) out.push(await new Promise((res, rej) => entry.file(res, rej)));
+      else if (entry.isDirectory) {
+        const reader = entry.createReader();
+        for (;;) {
+          const batch = await new Promise((res, rej) => reader.readEntries(res, rej));
+          if (!batch.length) break;
+          for (const child of batch) await walk(child);
+        }
+      }
+    }
+    for (const entry of entries) await walk(entry);
+    return out;
+  }
+
+  let busy = Promise.resolve();
+  function addFiles(files) { busy = busy.then(() => processFiles(files)); }
+
+  async function processFiles(files) {
+    const pdfs = files.filter(f => /\.pdf$/i.test(f.name) || f.type === 'application/pdf');
+    for (let i = 0; i < pdfs.length; i++) {
+      const f = pdfs[i];
+      $('status').textContent = `Lese Datei ${i + 1} von ${pdfs.length} …`;
+      try {
+        const pages = await pdfToPages(pdfjs, new Uint8Array(await f.arrayBuffer()));
+        const s = parseStatement(pages);
+        if (s.error) state.skipped.push({ file: f.name, reason: s.error });
+        else state.statements.push({ ...s, file: f.webkitRelativePath || f.name });
+      } catch (err) {
+        state.skipped.push({ file: f.name, reason: 'unreadable' });
+      }
+    }
+    render();
+  }
+
+  $('clear').addEventListener('click', () => {
+    Object.assign(state, { statements: [], skipped: [], claim: null });
+    $('results').hidden = true;
+    $('status').innerHTML = statusDefault;
+  });
+
+  const REASONS = {
+    'Not a card complete statement': 'keine Umsatznachricht von card complete',
+    'Could not find account number or statement date': 'Kontonummer oder Datum nicht gefunden',
+    'unreadable': 'PDF lässt sich nicht öffnen',
+  };
+
+  // ---------- rendering ----------
+  function render() {
+    const files = state.statements.length + state.skipped.length;
+    if (!state.statements.length) {
+      $('results').hidden = true;
+      $('status').textContent = files ? 'Keine Umsatznachricht von card complete gefunden. Eingescannte Dokumente kann der Rechner leider nicht lesen.' : '';
+      return;
+    }
+    const claim = state.claim = computeClaim(state.statements);
+    const stmts = claim.cards.flatMap(c => c.statements).sort();
+    $('results').hidden = false;
+    $('status').textContent = `${files} ${plural(files, 'Datei', 'Dateien')} gelesen`;
+    $('s-fee').textContent = eur(claim.fee);
+
+    // short lines under the number: what was counted and what was left out
+    const facts = [`${claim.n} ${plural(claim.n, 'Zahlung', 'Zahlungen')} in Fremdwährung aus ${stmts.length} Umsatznachrichten (${my(stmts[0])} bis ${my(stmts[stmts.length - 1])})`];
+    const euroN = claim.cards.reduce((t, c) => t + c.euro.length, 0);
+    if (euroN) facts.push(`Nicht dabei: ${eur(claim.euroFee)} für ${euroN} ${plural(euroN, 'Zahlung', 'Zahlungen')} in Euro bei Händlern außerhalb der EU (<a href="#rechnung">warum?</a>)`);
+    const earlyN = claim.cards.reduce((t, c) => t + c.early.length, 0);
+    if (earlyN) facts.push(`Nicht dabei: ${eur(claim.earlyFee)} für ${earlyN} ${plural(earlyN, 'Zahlung', 'Zahlungen')} vor dem Stichtag`);
+    const cash = claim.cards.reduce((t, c) => t + c.cashFee, 0);
+    if (cash) facts.push(`Nicht dabei: ${eur(cash)} Behebungsgebühr`);
+    if (claim.dupes.length) facts.push(`${claim.dupes.length} ${plural(claim.dupes.length, 'Datei war', 'Dateien waren')} doppelt und ${plural(claim.dupes.length, 'wurde', 'wurden')} nur einmal gezählt`);
+    for (const c of claim.cards) {
+      // statement no. 1 in the cutoff year: nothing can be missing between the cutoff and it
+      const firstIsComplete = c.firstSeq === 1 && c.statements[0].slice(0, 4) === c.cutoff.slice(0, 4);
+      if (c.statements[0] > addMonths(c.cutoff, 1) && !firstIsComplete && !(c.firstSeq > 1)) facts.push(`Die erste Umsatznachricht ist von ${my(c.statements[0])}. Falls Sie die Karte schon länger haben, fehlen die Monate ab ${my(c.cutoff)}.`);
+    }
+    $('facts').innerHTML = facts.map(f => `<li>${f}</li>`).join('');
+
+    // warnings only for things that may make the total too low
+    const warns = [];
+    for (const c of claim.cards) {
+      const label = claim.cards.length > 1 ? ` (${esc(c.cardType)})` : '';
+      if (c.statements[0] > c.cutoff && c.firstSeq > 1) warns.push(`Es fehlen ältere Umsatznachrichten${label}. Die älteste hier (${my(c.statements[0])}) ist laut Auszugsnummer schon die ${c.firstSeq}. des Jahres.`);
+      if (c.gaps.length) warns.push(`Für ${c.gaps.map(g => g.slice(5) + '/' + g.slice(0, 4)).join(', ')} liegt keine Umsatznachricht vor${label}. Haben Sie in diesen Monaten mit der Karte bezahlt, fehlen die Gebühren daraus.`);
+      if (c.warnings.length) warns.push(`${c.warnings.length} ${plural(c.warnings.length, 'Zeile konnte', 'Zeilen konnten')} nicht sicher gelesen werden${label}. Bitte selbst nachschauen:<ul>${c.warnings.map(w => `<li><code>${esc(w.line)}</code></li>`).join('')}</ul>`);
+    }
+    if (state.skipped.length) warns.push(`${state.skipped.length} ${plural(state.skipped.length, 'Datei wurde', 'Dateien wurden')} übersprungen:<ul>${state.skipped.map(s => `<li><code>${esc(s.file)}</code>: ${esc(REASONS[s.reason] || s.reason)}</li>`).join('')}</ul>`);
+    $('warnings').innerHTML = warns.map(w => `<div class="warn">${w}</div>`).join('');
+    $('cards').innerHTML = claim.cards.map(renderCard).join('');
+  }
+
+  function addMonths(iso, n) {
+    const d = new Date(iso + 'T00:00:00Z');
+    d.setUTCMonth(d.getUTCMonth() + n);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function renderCard(c) {
+    const years = {};
+    for (const r of c.counted) {
+      const y = years[r.booking.slice(0, 4)] ||= { n: 0, vol: 0, fee: 0 };
+      y.n++; y.vol += r.eur; y.fee += r.fee;
+    }
+    const yearRows = Object.entries(years).sort().map(([y, v]) =>
+      `<tr><td>${y}</td><td class="r num">${v.n}</td><td class="r num">${eur(v.vol)}</td><td class="r num">${eur(v.fee)}</td></tr>`).join('');
+    const why = r => r.cur === 'EUR' ? 'Zahlung in Euro, zählt nicht' : !r.inPeriod ? `vor dem ${dmy(c.cutoff)}, zählt nicht` : '';
+    const shown = c.rows.filter(r => r.cur !== 'EUR' || r.fee);
+    const txRows = shown.map(r => {
+      const reason = why(r);
+      return `<tr class="${reason ? 'excluded' : ''}">
+        <td>${dmy(r.booking)}</td>
+        <td class="merchant">${esc(r.merchant)}<small>${esc(r.details)}${reason ? ' · ' + reason : ''}</small></td>
+        <td class="r num">${esc(r.foreignText)} ${esc(r.cur)}</td>
+        <td class="r num">${eur(r.eur)}</td>
+        <td class="r num">${eur(r.fee)}</td></tr>`;
+    }).join('');
+    const first6 = c.account.replace(/\D/g, '').slice(0, 6);
+    return `<p class="card-title">${esc(c.cardType)}</p>
+      <p class="muted small">Kontonummer ${esc(c.account)}. Fürs Formular: Die ersten sechs Stellen sind <b class="num">${first6}</b>, die letzten vier stehen auf der Karte.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Jahr</th><th class="r">Zahlungen</th><th class="r">Betrag in Euro</th><th class="r">Bearbeitungsentgelt</th></tr></thead>
+        <tbody>${yearRows}</tbody>
+        <tfoot><tr><td>Summe</td><td class="r num">${c.n}</td><td class="r num">${eur(c.volume)}</td><td class="r num">${eur(c.fee)}</td></tr></tfoot>
+      </table></div>
+      <p class="muted small" style="margin:12px 0 4px">Alle Zahlungen mit Bearbeitungsentgelt, grau heißt: zählt nicht.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Buchung</th><th>Händler</th><th class="r">Betrag</th><th class="r">in Euro</th><th class="r">Entgelt</th></tr></thead>
+        <tbody>${txRows}</tbody>
+      </table></div>`;
+  }
+
+  // ---------- CSV export ----------
+  $('csv').addEventListener('click', () => {
+    const claim = state.claim;
+    if (!claim) return;
+    const head = ['Karte', 'Kontonummer', 'Umsatz', 'Buchung', 'Händler', 'Details', 'Betrag', 'Währung', 'Kurs', 'EUR-Betrag',
+      'Bearbeitungsentgelt', 'Barbehebungsentgelt', 'Zählt', 'Grund', 'Datei'];
+    const q = v => /[;"\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v);
+    const lines = [head.join(';')];
+    for (const c of claim.cards) for (const r of c.rows) {
+      if (r.cur === 'EUR' && !r.fee) continue;
+      const reason = r.cur === 'EUR' ? 'Zahlung in Euro, laut AK nicht umfasst' : !r.inPeriod ? 'vor dem ' + dmy(c.cutoff) : '';
+      lines.push([c.cardType, c.account, dmy(r.purchase), dmy(r.booking), r.merchant, r.details, r.foreignText, r.cur, r.rateText,
+        csvNum(r.eur), csvNum(r.fee), csvNum(r.barb), reason ? 'nein' : 'ja', reason, r.file].map(q).join(';'));
+    }
+    lines.push(['', '', '', '', 'SUMME LAUT EINIGUNG', '', '', '', '', '', csvNum(claim.fee), '', '', '', ''].join(';'));
+    const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'cardcomplete-bearbeitungsentgelt.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+})();
+</script>
+</body>
+</html>

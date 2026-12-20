@@ -1,0 +1,15 @@
+{
+  "name": "cardcomplete-rechner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Inoffizieller Rechner: Wie viel Bearbeitungsentgelt für Fremdwährungen refundiert card complete nach OGH 5 Ob 191/24k?",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test test/core.test.js",
+    "check": "node scripts/check-statements.js"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "3.11.174"
+  }
+}
